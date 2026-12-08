@@ -6,10 +6,12 @@ The **VU** meter of the Ward-Beck XTM: ANSI C16.5 needle ballistics (300 ms to 9
 
 | | |
 |---|---|
-| `web/` | the XTM side: `ballistics/vu.ts` (the JavaScript VU needle when the WASM is not loaded, and the coefficients for it) and `ballistics-library.ts` (the movements: ANSI, IEC 60268-17, …), imported by the XTM's audio engine |
+| `web/` | the GUI: `faces/` (the VU faces: standard, Sifam, Pimson, McCurdy, M405 and the shared VU scale), the McCurdy VU badge and face gradient (`skins/mccurdy/`), the face and ballistics settings (`settings/meter-style.ts`); and `ballistics/vu.ts` (the JavaScript VU needle when the WASM is not loaded, and the coefficients for it) and `ballistics-library.ts` (the movements: ANSI, IEC 60268-17, …), imported by the XTM's audio engine |
 | `assembly/` | AssemblyScript, compiled with the rest of the meter DSP into one WebAssembly module (`public/meter-dsp.wasm`) by [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) (`npm run build:wasm`), where this repo is mounted as `VU.WBSps.ca/`. One function per file. |
 
 The engine's shared parts (buffers, sample rate, calibration, `processBlock`) stay in the XTM's `assembly/core/`.
+
+The meter housing, needle and chamber they sit in are the XTM's (`src/views/xtm/meter/`), shared by every face.
 
 Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 Copyright (c) 2016 Tony Kuzub. All rights reserved.
